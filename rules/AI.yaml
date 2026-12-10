@@ -1,4 +1,4 @@
-# Update: 20261110
+# Update: 20261210
 # please use US IP to access and use
 # 主要更新：
 # https://github.com/dler-io/Rules/blob/main/Surge/Surge%203/Provider/AI%20Suite.list
@@ -81,13 +81,14 @@ payload:
 
 # > Anthropic Claude
 # claude分流参考：https://ip.net.coffee/claude/site.html 和 NTP分流 https://rawstatic.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/category-ntp.list
-# 核心域名（  - DOMAIN-SUFFIX 已覆盖所有 *.anthropic.com 子域名）
+# 核心域名（DOMAIN-SUFFIX 已覆盖所有 *.anthropic.com 子域名）
   - DOMAIN-SUFFIX,anthropic.com
   - DOMAIN-SUFFIX,claude.ai
   - DOMAIN-SUFFIX,claude.com
   - DOMAIN-SUFFIX,clau.de
   - DOMAIN-SUFFIX,claudemcpclient.com
   - DOMAIN-SUFFIX,claudemcpcontent.com
+#   - DOMAIN,bridge.claudeusercontent.com
   - DOMAIN-SUFFIX,claudeusercontent.com
 # CDN 和静态资源
   - DOMAIN,servd-anthropic-website.b-cdn.net
@@ -95,6 +96,9 @@ payload:
 # 认证 / 内容
   - DOMAIN,anthropic.auth0.com
   - DOMAIN,anthropic-com.ghost.io
+# 站点
+  - DOMAIN-SUFFIX,claude.site
+
 # 监控和遥测
 #   - DOMAIN-SUFFIX,sentry.io
 #   - DOMAIN-SUFFIX,statsigapi.net
@@ -193,46 +197,70 @@ payload:
 
 # > Dify AI
   - DOMAIN-SUFFIX,dify.ai
+  - DOMAIN-SUFFIX,udify.app
 
 # Google
 # > IP location
   - DOMAIN-SUFFIX,userlocations.googleapis.com
-# > Android Studio
+
+# > Google Chrome DevTools AI assistance
+# Hong Kong is excluded from the supported locations
+# https://developer.chrome.com/docs/devtools/ai-assistance/get-started
   - DOMAIN-SUFFIX,aida.googleapis.com
-# > Antigravity
+
+# > DeepMind
+  - DOMAIN-SUFFIX,deepmind.com
+  - DOMAIN-SUFFIX,deepmind.google
+
+# > Google Antigravity / Gemini Code Assist
+# Availability: https://antigravity.google/docs/faq
   - DOMAIN-SUFFIX,antigravity.google
+  - DOMAIN-SUFFIX,antigravity.google.com
+  - DOMAIN-SUFFIX,cloudcode-pa.googleapis.com
+  - DOMAIN-SUFFIX,antigravity-pa.googleapis.com
+  - DOMAIN-SUFFIX,antigravity.googleapis.com
+  - DOMAIN-SUFFIX,daily-cloudcode-pa.googleapis.com
+  - DOMAIN-SUFFIX,daily-cloudcode-pa.sandbox.googleapis.com
   - DOMAIN-SUFFIX,antigravity-unleash.goog
   - DOMAIN-SUFFIX,open-vsx.org
-  - DOMAIN-SUFFIX,default.exp-tas.com
-  - DOMAIN-SUFFIX,daily-cloudcode-pa.sandbox.googleapis.com
-#   - DOMAIN-SUFFIX,daily-cloudcode-pa.googleapis.com
-#   - DOMAIN-SUFFIX,antigravity-pa.googleapis.com
-  - DOMAIN-SUFFIX,antigravity.googleapis.com
   - DOMAIN-WILDCARD,antigravity*.us-central*.run.app
-# > AI Studio
+
+# > Google AI Studio
   - DOMAIN-SUFFIX,g.ai
   - DOMAIN-SUFFIX,ai.google.dev
   - DOMAIN-SUFFIX,aistudio.google.com
-#   - DOMAIN-SUFFIX,alkalicore-pa.clients6.google.com
-#   - DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com
-#   - DOMAIN-SUFFIX,webchannel-alkalimakersuite-pa.clients6.google.com
-#   - DOMAIN-SUFFIX,waa-pa.clients6.google.com
-
+  - DOMAIN-SUFFIX,alkalicore-pa.clients6.google.com
+  - DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com
+  - DOMAIN-SUFFIX,webchannel-alkalimakersuite-pa.clients6.google.com
+  - DOMAIN-SUFFIX,waa-pa.clients6.google.com
   - DOMAIN-SUFFIX,makersuite.google.com
+
   - DOMAIN-SUFFIX,apis.google.com
   - DOMAIN-SUFFIX,bard.google.com
   - DOMAIN-SUFFIX,h3.google.com
   - DOMAIN-SUFFIX,ogs.google.com
 
-  - DOMAIN-SUFFIX,stitch.withgoogle.com
-  - DOMAIN-SUFFIX,opal.withgoogle.com
+# > stitch
+#   - DOMAIN-SUFFIX,stitch.withgoogle.com
+  - DOMAIN-WILDCARD,stitch.*google.com
+  - DOMAIN-SUFFIX,stitched.dev
+
+# > flow
+  - DOMAIN-SUFFIX,flow.google
+  - DOMAIN-SUFFIX,flow.google.com
+
+# > Google Opal
+# Availability: https://developers.google.com/opal/faq
+  - DOMAIN-SUFFIX,opal.google
   - DOMAIN-SUFFIX,opal.google
   - DOMAIN-SUFFIX,opal.google.com
+  - DOMAIN-SUFFIX,opal.withgoogle.com
+  - DOMAIN-WILDCARD,opal.*google.com
+
   - DOMAIN-SUFFIX,learnyourway.withgoogle.com
-  - DOMAIN-SUFFIX,stax.withgoogle.com
-# > DeepMind
-  - DOMAIN-SUFFIX,deepmind.com
-  - DOMAIN-SUFFIX,deepmind.google
+#   - DOMAIN-SUFFIX,stax.withgoogle.com
+  - DOMAIN-WILDCARD,stax.*google.com
+
 
 # > Gemini
   - DOMAIN-SUFFIX,gemini.google
@@ -245,20 +273,38 @@ payload:
   - DOMAIN-SUFFIX,csp.withgoogle.com
   - DOMAIN-SUFFIX,www.googletagmanager.com
 
+# > Google Antigravity Enterprise / Gemini Enterprise
+# https://antigravity.google/docs/enterprise#network-allowlists-and-mtls-endpoints
+# Global, US, EU and mTLS endpoints; shared API traffic also uses the AI egress
+  - DOMAIN-SUFFIX,aiplatform.eu.rep.googleapis.com
+  - DOMAIN-SUFFIX,aiplatform.googleapis.com
+  - DOMAIN-SUFFIX,aiplatform.mtls.googleapis.com
+  - DOMAIN-SUFFIX,aiplatform.us.rep.googleapis.com
+  - DOMAIN-SUFFIX,businessaicode.eu.rep.googleapis.com
+  - DOMAIN-SUFFIX,businessaicode.googleapis.com
+  - DOMAIN-SUFFIX,businessaicode.mtls.googleapis.com
+  - DOMAIN-SUFFIX,businessaicode.us.rep.googleapis.com
+  - DOMAIN-SUFFIX,discoveryengine.googleapis.com
+  - DOMAIN-SUFFIX,discoveryengine.mtls.googleapis.com
+  - DOMAIN-SUFFIX,eu-discoveryengine.googleapis.com
+  - DOMAIN-SUFFIX,eu-discoveryengine.mtls.googleapis.com
+  - DOMAIN-SUFFIX,us-discoveryengine.googleapis.com
+  - DOMAIN-SUFFIX,us-discoveryengine.mtls.googleapis.com
 
 # > Generative Language API
   - DOMAIN-SUFFIX,generativeai.google
   - DOMAIN-SUFFIX,generativelanguage.googleapis.com
-#   - DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
+  - DOMAIN,generativelanguage.mtls.googleapis.com
+  - DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
+
   - DOMAIN-SUFFIX,www.googleapis.com
   - DOMAIN-SUFFIX,maps.googleapis.com
   - DOMAIN-SUFFIX,fonts.googleapis.com
-#   - DOMAIN-SUFFIX,jnn-pa.googleapis.com
-#   - DOMAIN-SUFFIX,streetviewpixels-pa.googleapis.com
+  - DOMAIN-SUFFIX,jnn-pa.googleapis.com
+  - DOMAIN-SUFFIX,streetviewpixels-pa.googleapis.com
   - DOMAIN-SUFFIX,content-autofill.googleapis.com
-#   - DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
-#   - DOMAIN-SUFFIX,cloudcode-pa.googleapis.com
-#   - DOMAIN-SUFFIX,geller-pa.googleapis.com
+  - DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
+  - DOMAIN-SUFFIX,geller-pa.googleapis.com
   - DOMAIN-SUFFIX,speech.googleapis.com
 
 # google登录授权
@@ -275,7 +321,6 @@ payload:
 #   - DOMAIN-SUFFIX,googleusercontent.com
 #   - DOMAIN-SUFFIX,gstatic.com
 #   - DOMAIN-SUFFIX,ggpht.com
-
 
 # google定位服务所在地
   - DOMAIN-SUFFIX,ipv4.google.com
@@ -294,13 +339,20 @@ payload:
 # > Firebase Studio
   - DOMAIN-SUFFIX,firebase.studio
   - DOMAIN-SUFFIX,studio.firebase.google.com
+
 # > NotebookLM
+  - DOMAIN-SUFFIX,notebook.google
+  - DOMAIN-SUFFIX,notebook.google.com
+  - DOMAIN-SUFFIX,notebooklm.cloud.google.com
   - DOMAIN-SUFFIX,notebooklm.google.com
   - DOMAIN-SUFFIX,notebooklm.google
-#   - DOMAIN-SUFFIX,notebooklm-pa.googleapis.com
+  - DOMAIN-SUFFIX,notebooklm-pa.googleapis.com
   - DOMAIN-SUFFIX,notebooklm.googleapis.com
-# > Jules
+
+# > Google Jules
+  - DOMAIN-SUFFIX,jules.google
   - DOMAIN-SUFFIX,jules.google.com
+  - DOMAIN,jules.googleapis.com
 
 # > Search Labs
 #   - DOMAIN,labs.google
@@ -309,6 +361,7 @@ payload:
   - DOMAIN-SUFFIX,withgoogle.com
   - DOMAIN-SUFFIX,ai.google
   - DOMAIN-SUFFIX,autodraw.com
+  - DOMAIN-SUFFIX,labstailwind.pa.googleapis.com
   - DOMAIN-KEYWORD,labs.google
 
 # 多模态
@@ -325,6 +378,8 @@ payload:
   - DOMAIN-WILDCARD,lh*.google.com
   - DOMAIN-WILDCARD,encrypted-tbn*.gstatic.com
   - DOMAIN-WILDCARD,*-pa.clients*.google.com
+  - DOMAIN-WILDCARD,*.pa.googleapis.com
+  - DOMAIN-WILDCARD,*-pa.sandbox.googleapis.com
   - DOMAIN-WILDCARD,*-pa.googleapis.com
 
 # > AD
@@ -352,9 +407,22 @@ payload:
   - DOMAIN-SUFFIX,facebook.com
   - DOMAIN-SUFFIX,fbcdn.net
 
+# > GitHub Copilot shared API
+# Shared GitHub API host, required for Copilot token and user requests
+  - DOMAIN,api.github.com
+
 # Microsoft
-# > Copilot
+# > GitHub Copilot
+# https://docs.github.com/en/copilot/reference/copilot-allowlist-reference
   - DOMAIN,copilot-proxy.githubusercontent.com
+  - DOMAIN,copilot-reports.github.com
+  - DOMAIN,copilot-telemetry.githubusercontent.com
+  - DOMAIN-SUFFIX,default.exp-tas.com
+  - DOMAIN-SUFFIX,githubcopilot.com
+  - DOMAIN,origin-tracker.githubusercontent.com
+  - DOMAIN,api.githubcopilot.com
+  - DOMAIN-WILDCARD,copilot*.githubusercontent.com
+
 #   - DOMAIN,copilot.microsoft.com
   - DOMAIN,gateway.bingviz.microsoft.net
   - DOMAIN,gateway.bingviz.microsoftapp.net
@@ -367,10 +435,8 @@ payload:
   - DOMAIN-SUFFIX,api.microsoftapp.net
   - DOMAIN-SUFFIX,bing-shopping.microsoft-falcon.io
   - DOMAIN-SUFFIX,edgeservices.bing.com
-# > GitHub Copilot
-  - DOMAIN,api.githubcopilot.com
-  - DOMAIN-SUFFIX,githubcopilot.com
-  - DOMAIN-WILDCARD,copilot*.githubusercontent.com
+
+
 # > azure
   - DOMAIN-SUFFIX,playwright.azureedge.net
   - DOMAIN-SUFFIX,cognitiveservices.azure.com
@@ -387,7 +453,7 @@ payload:
 # > Common AI Dependencies (Global)
   - DOMAIN-SUFFIX,search.windows.net
 # > Microsoft Copilot (M365 Integration Global)
-  - DOMAIN-SUFFIX,copilot.microsoft.com
+  - DOMAIN-SUFFIX,pplx.ai
   - DOMAIN,services.bingapis.com
   - DOMAIN-SUFFIX,bingapis.com
   - DOMAIN,m365copilot.com
@@ -411,14 +477,15 @@ payload:
   - DOMAIN-SUFFIX,perplexity.ai
   - DOMAIN-SUFFIX,pplx.ai
 
-
 # > Poe
   - DOMAIN-SUFFIX,poe.com
   - DOMAIN-SUFFIX,poecdn.net
 
-# > xAI Grok
+# > xAI / Grok
+# xAI runs sign-in for Grok and Cursor; wildcard domains per official guidance
+# https://cursor.com/help/troubleshooting/sign-in-domains
   - DOMAIN,api.x.ai
-  - DOMAIN-SUFFIX,grok.com
+#   - DOMAIN-SUFFIX,grok.com
   - DOMAIN-SUFFIX,x.ai
   - DOMAIN-SUFFIX,xai.chronosphere.io
   - IP-CIDR,17.253.4.125/32,no-resolve
@@ -481,12 +548,15 @@ payload:
   - DOMAIN-SUFFIX,cursorvm.com
 
 # > Cursor shared sign-in
-# https://cursor.com/help/troubleshooting/sign-in-  - DOMAINs
+# https://cursor.com/help/troubleshooting/sign-in-domains
   - DOMAIN,accounts.spacex.ai
   - DOMAIN,accounts.x.ai
-  - DOMAIN,auth.grok.com
-  - DOMAIN,auth.grokipedia.com
-  - DOMAIN,auth.grokusercontent.com
+#   - DOMAIN,auth.grok.com
+  - DOMAIN-SUFFIX,grok.com
+#   - DOMAIN,auth.grokipedia.com
+#   - DOMAIN,auth.grokusercontent.com
+  - DOMAIN-SUFFIX,grokipedia.com
+  - DOMAIN-SUFFIX,grokusercontent.com
   - DOMAIN,auth.x.ai
 
 # > factory
@@ -502,6 +572,9 @@ payload:
   - DOMAIN-SUFFIX,grazie.aws.intellij.net
   - DOMAIN-SUFFIX,jetbrains.ai
 
+# >> OpenCode
+  - DOMAIN-SUFFIX,opencode.ai
+
 # > vercel
   - DOMAIN-SUFFIX,v0.dev
   - DOMAIN-SUFFIX,vercel.com
@@ -509,6 +582,7 @@ payload:
   - DOMAIN-SUFFIX,ethyca.com
 
 # windsurf
+  - DOMAIN,server.self-serve.windsurf.com
   - DOMAIN-SUFFIX,windsurf.com
 
 # CodeIum
@@ -516,6 +590,7 @@ payload:
   - DOMAIN-SUFFIX,codeiumdata.com
 
 # Zed 编辑器
+#   - DOMAIN,cloud.zed.dev
   - DOMAIN-SUFFIX,zed.dev
 
 # CodeBuddy 编辑器
@@ -718,128 +793,3 @@ payload:
   - DOMAIN-SUFFIX,openart.ai
   - DOMAIN-SUFFIX,groq.com
   - DOMAIN-SUFFIX,jasper.ai
-
-# NTP over UDP
-  - DOMAIN-WILDCARD,time*.apple.com
-  - DOMAIN-WILDCARD,time*.facebook.com
-  - DOMAIN-WILDCARD,time*.google.com
-  - DOMAIN-WILDCARD,time*.nist.gov
-  - DOMAIN-WILDCARD,ntp*.aliyun.com
-  - DOMAIN-WILDCARD,ntp*.tencent.com
-  - DOMAIN-WILDCARD,ntp*.ntp-servers.net
-#   - DOMAIN,time.apple.com
-#   - DOMAIN,time.asia.apple.com
-#   - DOMAIN,time.euro.apple.com
-  - DOMAIN,time.aws.com
-  - DOMAIN,time.cloudflare.com
-#   - DOMAIN,time.facebook.com
-#   - DOMAIN,time1.facebook.com
-#   - DOMAIN,time2.facebook.com
-#   - DOMAIN,time3.facebook.com
-#   - DOMAIN,time4.facebook.com
-#   - DOMAIN,time5.facebook.com
-#   - DOMAIN,time.google.com
-#   - DOMAIN,time1.google.com
-#   - DOMAIN,time2.google.com
-#   - DOMAIN,time3.google.com
-#   - DOMAIN,time4.google.com
-  - DOMAIN,ntp.ubuntu.com
-  - DOMAIN,time.windows.com
-  - DOMAIN,ut1-wwv.nist.gov
-  - DOMAIN,ntp-b.nist.gov
-  - DOMAIN,ntp-d.nist.gov
-  - DOMAIN,ntp-wwv.nist.gov
-#   - DOMAIN,time.nist.gov
-#   - DOMAIN,time-a-g.nist.gov
-#   - DOMAIN,time-b-g.nist.gov
-#   - DOMAIN,time-c-g.nist.gov
-#   - DOMAIN,time-d-g.nist.gov
-#   - DOMAIN,time-e-g.nist.gov
-#   - DOMAIN,time-a-b.nist.gov
-#   - DOMAIN,time-b-b.nist.gov
-#   - DOMAIN,time-c-b.nist.gov
-#   - DOMAIN,time-d-b.nist.gov
-#   - DOMAIN,time-e-b.nist.gov
-#   - DOMAIN,time-a-wwv.nist.gov
-#   - DOMAIN,time-b-wwv.nist.gov
-#   - DOMAIN,time-c-wwv.nist.gov
-#   - DOMAIN,time-d-wwv.nist.gov
-#   - DOMAIN,time-e-wwv.nist.gov
-  - DOMAIN,ntp-c.colorado.edu
-  - DOMAIN,ut1-time.colorado.edu
-  - DOMAIN,utcnist.colorado.edu
-  - DOMAIN,utcnist2.colorado.edu
-  - DOMAIN,utcnist3.colorado.edu
-#   - DOMAIN,ntp0.ntp-servers.net
-#   - DOMAIN,ntp1.ntp-servers.net
-#   - DOMAIN,ntp2.ntp-servers.net
-#   - DOMAIN,ntp3.ntp-servers.net
-#   - DOMAIN,ntp4.ntp-servers.net
-#   - DOMAIN,ntp5.ntp-servers.net
-#   - DOMAIN,ntp6.ntp-servers.net
-#   - DOMAIN,ntp7.ntp-servers.net
-  - DOMAIN,ntp.time.nl
-  - DOMAIN,ntp1.time.nl
-  - DOMAIN,ntp2.time.nl
-  - DOMAIN,ntppool1.time.nl
-  - DOMAIN,ntppool2.time.nl
-  - DOMAIN-SUFFIX,ntp.se
-  - DOMAIN-SUFFIX,clock.isc.org
-  - DOMAIN-SUFFIX,ntp.fiord.ru
-  - DOMAIN-SUFFIX,ntp.nat.ms
-  - DOMAIN-SUFFIX,ntp.nic.cz
-  - DOMAIN-SUFFIX,ntp.ripe.net
-  - DOMAIN-SUFFIX,ntp.ufe.cz
-  - DOMAIN-SUFFIX,pool.ntp.org
-  - DOMAIN-SUFFIX,time.nrc.ca
-  - DOMAIN-SUFFIX,ntp.nict.jp
-  - DOMAIN-SUFFIX,ntp2.wakwak.com
-  - DOMAIN-SUFFIX,ntp1.wakwak.com
-  - DOMAIN-SUFFIX,ntp.tut.ac.jp
-  - DOMAIN-SUFFIX,ntp0.ring.gr.jp
-  - DOMAIN-SUFFIX,ntp1.tohoku.ac.jp
-  - DOMAIN-SUFFIX,ntp.tohoku.ac.jp
-  - DOMAIN-SUFFIX,ats1.e-timing.ne.jp
-  - DOMAIN-SUFFIX,ntp1.ring.gr.jp
-  - DOMAIN-SUFFIX,ntp2.ring.gr.jp
-  - DOMAIN-SUFFIX,ntp2.tohoku.ac.jp
-  - DOMAIN-SUFFIX,ntp-tk02.ocn.ad.jp
-  - DOMAIN-SUFFIX,ntp-os01.ocn.ad.jp
-  - DOMAIN-SUFFIX,ntp1.plala.or.jp
-  - DOMAIN-SUFFIX,ntp2.plala.or.jp
-  - DOMAIN-SUFFIX,ntp.ring.gr.jp
-  - DOMAIN-SUFFIX,ntp-tk01.ocn.ad.jp
-  - DOMAIN-SUFFIX,ntp3.v6.mfeed.ad.jp
-  - DOMAIN-SUFFIX,s2csntp.miz.nao.ac.jp
-  - DOMAIN-SUFFIX,ntp.t.ring.gr.jp
-  - DOMAIN-SUFFIX,ntp.dnsbalance.ring.gr.jp
-  - DOMAIN-SUFFIX,ntp.nc.u-tokyo.ac.jp
-  - DOMAIN-SUFFIX,ntp2.v6.mfeed.ad.jp
-  - DOMAIN-SUFFIX,ntp1.v6.mfeed.ad.jp
-  - DOMAIN-SUFFIX,ntp3.jst.mfeed.ad.jp
-  - DOMAIN-SUFFIX,ntp2.jst.mfeed.ad.jp
-  - DOMAIN-SUFFIX,ntp1.jst.mfeed.ad.jp
-  - DOMAIN-SUFFIX,ntp.jst.mfeed.ad.jp
-#   - DOMAIN,ntp.aliyun.com
-#   - DOMAIN,ntp1.aliyun.com
-#   - DOMAIN,ntp2.aliyun.com
-#   - DOMAIN,ntp3.aliyun.com
-#   - DOMAIN,ntp4.aliyun.com
-#   - DOMAIN,ntp5.aliyun.com
-#   - DOMAIN,ntp6.aliyun.com
-#   - DOMAIN,ntp7.aliyun.com
-  - DOMAIN,time.amazonaws.cn
-  - DOMAIN,time.izatcloud.net
-  - DOMAIN,time.xtracloud.net
-  - DOMAIN,izattime.qcomgeo2.com
-  - DOMAIN,xtratime.qcomgeo2.com
-#   - DOMAIN,ntp.tencent.com
-#   - DOMAIN,ntp1.tencent.com
-#   - DOMAIN,ntp2.tencent.com
-#   - DOMAIN,ntp3.tencent.com
-#   - DOMAIN,ntp4.tencent.com
-#   - DOMAIN,ntp5.tencent.com
-  - DOMAIN-SUFFIX,cn.pool.ntp.org
-  - DOMAIN-SUFFIX,ntp.neu.edu.cn
-  - DOMAIN-SUFFIX,ntp.ntsc.ac.cn
-  - DOMAIN-SUFFIX,ntp.org.cn
