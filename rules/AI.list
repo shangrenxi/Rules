@@ -246,6 +246,7 @@ DOMAIN-SUFFIX,stitched.dev
 # > flow
 DOMAIN-SUFFIX,flow.google
 DOMAIN-SUFFIX,flow.google.com
+DOMAIN-SUFFIX,flowmusic.app
 
 # > Google Opal
 # Availability: https://developers.google.com/opal/faq
@@ -255,10 +256,12 @@ DOMAIN-SUFFIX,opal.google.com
 DOMAIN-SUFFIX,opal.withgoogle.com
 DOMAIN-WILDCARD,opal.*google.com
 
+# > Google learn yourway
 DOMAIN-SUFFIX,learnyourway.withgoogle.com
+
+# > Google stax
 # DOMAIN-SUFFIX,stax.withgoogle.com
 DOMAIN-WILDCARD,stax.*google.com
-
 
 # > Gemini
 DOMAIN-SUFFIX,gemini.google
@@ -269,7 +272,7 @@ URL-REGEX,https://www\.google\.com/.*continue=https://gemini\.google\.com.+
 
  # Gemini app firewall hosts
 DOMAIN-SUFFIX,csp.withgoogle.com
-DOMAIN-SUFFIX,www.googletagmanager.com
+DOMAIN-SUFFIX,googletagmanager.com
 
 # > Google Antigravity Enterprise / Gemini Enterprise
 # https://antigravity.google/docs/enterprise#network-allowlists-and-mtls-endpoints
