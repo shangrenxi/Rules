@@ -66,11 +66,6 @@ DOMAIN-SUFFIX,stripecdn.com
 # 建议导入https://raw.githubusercontent.com/Kianuni/AppleFlow/main/modules/AppleFlow-Full.sgmodule模块，含mitm等信息，分流不包含
 # 1. 中文 Siri 与普通话「询问来电原因」核心语音网关（必须真实 IP 直连，严禁走海外代理）
 # https://github.com/Kianuni/AppleFlow/blob/main/rules/surge/Siri-Direct.list
-DOMAIN-SUFFIX,guzzoni.apple.com
-DOMAIN-SUFFIX,siri.apple.com
-DOMAIN,dejavu.apple.com
-DOMAIN,sequoia.apple.com
-DOMAIN-SUFFIX,smoot.apple.com
 # 2. Apple Intelligence 区域准入与 PCC 隐私云计算（置顶防 Apple_All 抢行）
 # https://github.com/Kianuni/AppleFlow/blob/main/rules/surge/Apple-PCC.list
 DOMAIN,gspe1-ssl.ls.apple.com
