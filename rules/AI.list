@@ -1,4 +1,4 @@
-# Update: 20261228
+# Update: 20261229
 # please use US IP to access and use
 # 主要更新：
 # https://github.com/dler-io/Rules/blob/main/Surge/Surge%203/Provider/AI%20Suite.list
@@ -8,7 +8,7 @@
 # https://gist.github.com/ddgksf2013/cb4121e8b5c5d865cc949cb8120320c4  https://ddgksf2013.top/filter/Ai.yaml
 # https://github.com/Accademia/Additional_Rule_For_Clash/blob/main/Gemini/Gemini_No_Resolve.yaml
 # AppleFlow: https://raw.githubusercontent.com/Kianuni/AppleFlow/main/modules/AppleFlow-Full.sgmodule
-# muse: https://github.com/eulac-dev/Proxy/blob/main/QuantumultX/Rules/Muse.list
+# muse: https://github.com/eulac-dev/Proxy/blob/main/QuantumultX/Rules/Muse.list https://github.com/qq2292228620-svg/Muse.Loon.rule
 
 # 来自官方
 # AppleAI: https://support.apple.com/zh-cn/101555
@@ -66,60 +66,60 @@ DOMAIN-SUFFIX,stripecdn.com
 # 建议导入https://raw.githubusercontent.com/Kianuni/AppleFlow/main/modules/AppleFlow-Full.sgmodule模块，含mitm等信息，分流不包含
 # 1. 中文 Siri 与普通话「询问来电原因」核心语音网关（必须真实 IP 直连，严禁走海外代理）
 # https://github.com/Kianuni/AppleFlow/blob/main/rules/surge/Siri-Direct.list
-# DOMAIN-SUFFIX,guzzoni.apple.com // Siri & 普通话来电筛选核心语音网关（严禁代理或 Fake-IP）
-# DOMAIN-SUFFIX,siri.apple.com // Siri 语音服务域名
-# DOMAIN,dejavu.apple.com // Siri 语音识别辅助服务
-# DOMAIN,sequoia.apple.com // Siri 自然语言服务
-# DOMAIN-SUFFIX,smoot.apple.com // Spotlight / Siri 搜索建议（切勿开启旧版 MitM）
+DOMAIN-SUFFIX,guzzoni.apple.com
+DOMAIN-SUFFIX,siri.apple.com
+DOMAIN,dejavu.apple.com
+DOMAIN,sequoia.apple.com
+DOMAIN-SUFFIX,smoot.apple.com
 # 2. Apple Intelligence 区域准入与 PCC 隐私云计算（置顶防 Apple_All 抢行）
 # https://github.com/Kianuni/AppleFlow/blob/main/rules/surge/Apple-PCC.list
-DOMAIN,gspe1-ssl.ls.apple.com // Apple 智能区域与定位准入校验（iOS 27.2+ 严禁开启 MitM）
-DOMAIN,api-siri-prod.apple.com // iOS 27+ 在线 Siri AI 云端推理与编排接口
-DOMAIN-SUFFIX,smp-device-content.apple.com // 设备资格与扩展内容策略配置
-DOMAIN-SUFFIX,issuer.apple.com // PCC 盲签名令牌签发（inference / waitlist，严禁直连泄漏 CN IP）
-DOMAIN-SUFFIX,ropes.apple.com // PCC ROPES 隐私推理传输网关
-DOMAIN,mask-api.icloud.com // PCC / 专用代理匿名令牌签发
-DOMAIN,mask-api.fe2.apple-dns.net // PCC 匿名令牌签发 DNS 备用域
-DOMAIN,mask.icloud.com // PCC OHTTP 盲化网关
-DOMAIN,mask-h2.icloud.com // PCC OHTTP HTTP/2 回退网关
-DOMAIN,ss-cleanup-proxy-prod.us-east-1m.app.apple.com // 相册高质量消除云端推理专用节点
-DOMAIN-SUFFIX,app.apple.com // 相册高质量消除与生成式云端服务接口
-DOMAIN-SUFFIX,apple-relay.apple.com // Apple 智能 PCC 隐私云计算中继（请勿拦截 UDP 443 / QUIC）
-DOMAIN,apple-relay.mask.apple-dns.net // PCC 隐私云计算中继 DNS 备用域
-DOMAIN-SUFFIX,apple-relay.cloudflare.com // PCC Cloudflare OHTTP 中继
-DOMAIN,apple-carry-relay.cloudflare.com // PCC Cloudflare 备用中继节点
-DOMAIN-SUFFIX,apple-relay.fastly-edge.com // PCC Fastly OHTTP 中继
-DOMAIN-SUFFIX,apple-relay.akamaized.net // PCC Akamai OHTTP 中继
-DOMAIN-SUFFIX,cp4.cloudflare.com // Apple 隐私中继辅助端点
+DOMAIN,gspe1-ssl.ls.apple.com
+DOMAIN,api-siri-prod.apple.com
+DOMAIN-SUFFIX,smp-device-content.apple.com
+DOMAIN-SUFFIX,issuer.apple.com
+DOMAIN-SUFFIX,ropes.apple.com
+DOMAIN,mask-api.icloud.com
+DOMAIN,mask-api.fe2.apple-dns.net
+DOMAIN,mask.icloud.com
+DOMAIN,mask-h2.icloud.com
+DOMAIN,ss-cleanup-proxy-prod.us-east-1m.app.apple.com
+DOMAIN-SUFFIX,app.apple.com
+DOMAIN-SUFFIX,apple-relay.apple.com
+DOMAIN,apple-relay.mask.apple-dns.net
+DOMAIN-SUFFIX,apple-relay.cloudflare.com
+DOMAIN,apple-carry-relay.cloudflare.com
+DOMAIN-SUFFIX,apple-relay.fastly-edge.com
+DOMAIN-SUFFIX,apple-relay.akamaized.net
+DOMAIN-SUFFIX,cp4.cloudflare.com
 # 3. Siri ChatGPT 扩展、Claude 与视觉智能 Google 识图
 # https://github.com/Kianuni/AppleFlow/blob/main/rules/surge/Apple-AI-Ext.list
-DOMAIN-SUFFIX,openai.com // Siri ChatGPT 扩展核心接口
-DOMAIN-SUFFIX,chatgpt.com // Siri ChatGPT 扩展与账户登录
-DOMAIN-SUFFIX,chat.com // ChatGPT 官方短域名
-DOMAIN-SUFFIX,sora.com // OpenAI Sora 视频生成服务
-DOMAIN-SUFFIX,oaistatic.com // OpenAI 静态资源
-DOMAIN-SUFFIX,oaiusercontent.com // ChatGPT 生图与多模态附件
-DOMAIN-SUFFIX,oaistatsig.com // OpenAI 客户端特性开关校验
-DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net // OpenAI Cloudflare 边缘加速
-DOMAIN,openai-api.arkoselabs.com // OpenAI 安全校验
-DOMAIN-SUFFIX,chatgpt.livekit.cloud // ChatGPT 高级实时语音 WebRTC 信令
-DOMAIN-SUFFIX,host.livekit.cloud // ChatGPT 高级实时语音媒体节点
-DOMAIN-SUFFIX,turn.livekit.cloud // ChatGPT 高级实时语音 TURN 中继
-DOMAIN,lens.google.com // 视觉智能 Google Lens 识图入口
-DOMAIN-SUFFIX,gemini.google.com // Google Gemini 网页与客户端
-DOMAIN,gemini.gstatic.com // Google Gemini 专用静态资源
-DOMAIN,generativelanguage.googleapis.com // Google Gemini 生成式 API
-DOMAIN,proactivebackend-pa.googleapis.com // Google Gemini App 后端接口
-DOMAIN,robinfrontend-pa.googleapis.com // Google Gemini 助手前端接口
-DOMAIN,aistudio.google.com // Google AI Studio 开发台
-DOMAIN,alkalimakersuite-pa.clients6.google.com // Google AI Studio 核心接口
-DOMAIN-SUFFIX,deepmind.google // Google DeepMind 服务
-DOMAIN-SUFFIX,anthropic.com // Claude / Xcode Intelligence 扩展
-DOMAIN-SUFFIX,claude.ai // Claude AI 服务
-DOMAIN-SUFFIX,claude.com // Claude 官方主域
-DOMAIN-SUFFIX,claudeusercontent.com // Claude Artifacts 预览沙盒与附件渲染
-DOMAIN-SUFFIX,x.ai // xAI / Grok 官方 API 与服务
-DOMAIN-SUFFIX,grok.com // Grok 网页与客户端服务
+DOMAIN-SUFFIX,openai.com
+DOMAIN-SUFFIX,chatgpt.com
+DOMAIN-SUFFIX,chat.com
+DOMAIN-SUFFIX,sora.com
+DOMAIN-SUFFIX,oaistatic.com
+DOMAIN-SUFFIX,oaiusercontent.com
+DOMAIN-SUFFIX,oaistatsig.com
+DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
+DOMAIN,openai-api.arkoselabs.com
+DOMAIN-SUFFIX,chatgpt.livekit.cloud
+DOMAIN-SUFFIX,host.livekit.cloud
+DOMAIN-SUFFIX,turn.livekit.cloud
+DOMAIN,lens.google.com
+DOMAIN-SUFFIX,gemini.google.com
+DOMAIN,gemini.gstatic.com
+DOMAIN,generativelanguage.googleapis.com
+DOMAIN,proactivebackend-pa.googleapis.com
+DOMAIN,robinfrontend-pa.googleapis.com
+DOMAIN,aistudio.google.com
+DOMAIN,alkalimakersuite-pa.clients6.google.com
+DOMAIN-SUFFIX,deepmind.google
+DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,claude.ai
+DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,claudeusercontent.com
+DOMAIN-SUFFIX,x.ai
+DOMAIN-SUFFIX,grok.com
 
 # > Anthropic Claude
 # claude分流参考：https://ip.net.coffee/claude/site.html 和 NTP分流 https://rawstatic.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/category-ntp.list
@@ -438,19 +438,19 @@ DOMAIN-WILDCARD,*-pa.googleapis.com
 # > Muse
 # 来自https://github.com/eulac-dev/Proxy/blob/main/QuantumultX/Rules/Muse.list
 # Muse 核心域
-DOMAIN-SUFFIX, muse.ai // 主站与子域：api.muse.ai、platform.muse.ai、gadgets.muse.ai 等
-DOMAIN-SUFFIX, metaaivm.com // 云端 VM：含 hatch.metaaivm.com 网关及每台 VM 的 *.metaaivm.com 主机名
-DOMAIN-SUFFIX, metaaiusercontent.com // 用户附件 / 生成产物分发
-DOMAIN-SUFFIX, meta.ai // 后端 API：hatch-api.meta.ai、agent.meta.ai、api.meta.ai、hatch.meta.ai 等
-DOMAIN-SUFFIX, museai.com // 旧生产域（Chrome 扩展与多份规则集均收录 production.museai.com）
-DOMAIN, hatch.ecto1.ai // Chrome 扩展声明的站点域
-DOMAIN, hatch.club // Chrome 扩展声明的站点域
-DOMAIN, node.hatch.one // 社区规则集收录的节点域
-DOMAIN, meta-ohttp-config-prod.fastly-edge.com // Meta OHTTP 配置与中继（Fastly 边缘）
-DOMAIN, meta-ohttp-relay-prod.fastly-edge.com // Meta OHTTP 配置与中继（Fastly 边缘）
-DOMAIN, shortwave.facebook.com // 语音听写 WebSocket
-DOMAIN, edge-metaclaw.c10r.facebook.com // VM 边缘入口（社区实测配置收录）
-DOMAIN, edge-metaclaw-http.c10r.facebook.com // VM 边缘入口（社区实测配置收录）
+DOMAIN-SUFFIX, muse.ai
+DOMAIN-SUFFIX, metaaivm.com
+DOMAIN-SUFFIX, metaaiusercontent.com
+DOMAIN-SUFFIX, meta.ai
+DOMAIN-SUFFIX, museai.com
+DOMAIN, hatch.ecto1.ai
+DOMAIN, hatch.club
+DOMAIN, node.hatch.one
+DOMAIN, meta-ohttp-config-prod.fastly-edge.com
+DOMAIN, meta-ohttp-relay-prod.fastly-edge.com
+DOMAIN, shortwave.facebook.com
+DOMAIN, edge-metaclaw.c10r.facebook.com
+DOMAIN, edge-metaclaw-http.c10r.facebook.com
 DOMAIN, ep7.facebook.com// VM 边缘入口（社区实测配置收录）
 # Meta 登录鉴权域（精确域名），登录、重登、年龄验证时与核心域走同一出口；不影响 facebook.com 主站其它流量。，
 DOMAIN, auth.meta.com
