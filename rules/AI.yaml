@@ -21,6 +21,8 @@
 # https://github.com/blackmatrix7/ios_rule_script/blob/master/rule/Surge/Claude/Claude.list
 # https://github.com/blackmatrix7/ios_rule_script/blob/master/rule/Surge/Copilot/Copilot.list
 
+payload:
+
 # ##### 主流AI应用 ######
 
 # > Ai general rules
