@@ -1,4 +1,4 @@
-# Update: 20261229
+# Update: 20261228
 # please use US IP to access and use
 # 主要更新：
 # https://github.com/dler-io/Rules/blob/main/Surge/Surge%203/Provider/AI%20Suite.list
@@ -451,7 +451,7 @@ DOMAIN, meta-ohttp-relay-prod.fastly-edge.com
 DOMAIN, shortwave.facebook.com
 DOMAIN, edge-metaclaw.c10r.facebook.com
 DOMAIN, edge-metaclaw-http.c10r.facebook.com
-DOMAIN, ep7.facebook.com// VM 边缘入口（社区实测配置收录）
+DOMAIN, ep7.facebook.com
 # Meta 登录鉴权域（精确域名），登录、重登、年龄验证时与核心域走同一出口；不影响 facebook.com 主站其它流量。，
 DOMAIN, auth.meta.com
 DOMAIN, accounts.meta.com
